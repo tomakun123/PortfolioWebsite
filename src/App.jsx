@@ -6,12 +6,13 @@ import Toast from "./components/Toast";
 import ScrollToTop from "./components/ScrollToTop";
 import Haze from "./components/Haze";
 import Footer from "./components/Footer";
+import SiteLayout from "./components/SiteLayout";
 import HomePage from "./pages/HomePage";
 import WorkPage from "./pages/WorkPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
-// Shared page frame: header, toast, footer. Pages render in <Outlet />.
+// Old dark page frame, still used by Work and Projects: header, toast, footer. Pages render in <Outlet />.
 function Layout() {
   const [toast, setToast] = useState("");
 
@@ -51,8 +52,10 @@ function Layout() {
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
+      </Route>
+      <Route element={<Layout />}>
         <Route path="work" element={<WorkPage />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="*" element={<NotFoundPage />} />
