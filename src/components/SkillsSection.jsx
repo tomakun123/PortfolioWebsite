@@ -3,7 +3,7 @@ import { SKILL_GROUPS, SPOKEN_LANGUAGES } from "../data/skills";
 
 const row = "grid gap-x-8 gap-y-4 border-t border-coal/20 py-6 sm:grid-cols-[212px_1fr]";
 const label = "text-xl font-semibold leading-snug text-cobalt";
-const columns = "grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 xl:grid-cols-4";
+const columns = "grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3";
 
 // Same layout as Education: heading on the left, one ruled row per group
 export default function SkillsSection() {
