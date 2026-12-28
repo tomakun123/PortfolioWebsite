@@ -2,9 +2,9 @@
 // Full-color logos that simple-icons doesn't have, kept in code so the page
 // never has to load them as separate files. Used by src/data/techIcons.js.
 //
-// Azure, Microsoft, Slack, Twilio and Vapi: gilbarbara/logos (CC0).
+// Azure, Microsoft, Twilio and Vapi: gilbarbara/logos (CC0).
 // PowerShell: devicon (MIT). Excel: vscode-icons (MIT).
-// activeDirectory, voice, sms and database are simple drawings, not brand logos.
+// activeDirectory and database are simple drawings, not brand logos.
 
 const svg = (markup) => `data:image/svg+xml,${encodeURIComponent(markup)}`;
 
@@ -16,16 +16,10 @@ export const powershell = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 
 export const excel = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#20744a" fill-rule="evenodd" d="M28.781 4.405h-10.13V2.018L2 4.588v22.527l16.651 2.868v-3.538h10.13A1.16 1.16 0 0 0 30 25.349V5.5a1.16 1.16 0 0 0-1.219-1.095m.16 21.126H18.617l-.017-1.889h2.487v-2.2h-2.506l-.012-1.3h2.518v-2.2H18.55l-.012-1.3h2.549v-2.2H18.53v-1.3h2.557v-2.2H18.53v-1.3h2.557v-2.2H18.53v-2h10.411Z"/><path fill="#20744a" d="M22.487 7.439h4.323v2.2h-4.323zm0 3.501h4.323v2.2h-4.323zm0 3.501h4.323v2.2h-4.323zm0 3.501h4.323v2.2h-4.323zm0 3.501h4.323v2.2h-4.323z"/><path fill="#fff" fill-rule="evenodd" d="m6.347 10.673l2.146-.123l1.349 3.709l1.594-3.862l2.146-.123l-2.606 5.266l2.606 5.279l-2.269-.153l-1.532-4.024l-1.533 3.871l-2.085-.184l2.422-4.663z"/></svg>');
 
-export const slack = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#e01e5a" d="M53.841 161.32c0 14.832-11.987 26.82-26.819 26.82S.203 176.152.203 161.32c0-14.831 11.987-26.818 26.82-26.818H53.84zm13.41 0c0-14.831 11.987-26.818 26.819-26.818s26.819 11.987 26.819 26.819v67.047c0 14.832-11.987 26.82-26.82 26.82c-14.83 0-26.818-11.988-26.818-26.82z"/><path fill="#36c5f0" d="M94.07 53.638c-14.832 0-26.82-11.987-26.82-26.819S79.239 0 94.07 0s26.819 11.987 26.819 26.819v26.82zm0 13.613c14.832 0 26.819 11.987 26.819 26.819s-11.987 26.819-26.82 26.819H26.82C11.987 120.889 0 108.902 0 94.069c0-14.83 11.987-26.818 26.819-26.818z"/><path fill="#2eb67d" d="M201.55 94.07c0-14.832 11.987-26.82 26.818-26.82s26.82 11.988 26.82 26.82s-11.988 26.819-26.82 26.819H201.55zm-13.41 0c0 14.832-11.988 26.819-26.82 26.819c-14.831 0-26.818-11.987-26.818-26.82V26.82C134.502 11.987 146.489 0 161.32 0s26.819 11.987 26.819 26.819z"/><path fill="#ecb22e" d="M161.32 201.55c14.832 0 26.82 11.987 26.82 26.818s-11.988 26.82-26.82 26.82c-14.831 0-26.818-11.988-26.818-26.82V201.55zm0-13.41c-14.831 0-26.818-11.988-26.818-26.82c0-14.831 11.987-26.818 26.819-26.818h67.25c14.832 0 26.82 11.987 26.82 26.819s-11.988 26.819-26.82 26.819z"/></svg>');
-
 export const twilio = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#f12e45" d="M128 0c70.656 0 128 57.344 128 128s-57.344 128-128 128S0 198.656 0 128S57.344 0 128 0m0 33.792c-52.224 0-94.208 41.984-94.208 94.208S75.776 222.208 128 222.208s94.208-41.984 94.208-94.208S180.224 33.792 128 33.792m31.744 99.328c14.704 0 26.624 11.92 26.624 26.624s-11.92 26.624-26.624 26.624s-26.624-11.92-26.624-26.624s11.92-26.624 26.624-26.624m-63.488 0c14.704 0 26.624 11.92 26.624 26.624s-11.92 26.624-26.624 26.624s-26.624-11.92-26.624-26.624s11.92-26.624 26.624-26.624m63.488-63.488c14.704 0 26.624 11.92 26.624 26.624s-11.92 26.624-26.624 26.624s-26.624-11.92-26.624-26.624s11.92-26.624 26.624-26.624m-63.488 0c14.704 0 26.624 11.92 26.624 26.624s-11.92 26.624-26.624 26.624s-26.624-11.92-26.624-26.624s11.92-26.624 26.624-26.624"/></svg>');
 
 export const vapi = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 163"><path d="M105.353 77.064c13.224 6.78 28.266 3.32 37.838-8.038a688 688 0 0 0 17.807-22.213a30.56 30.56 0 0 1 24.145-11.973a29.9 29.9 0 0 1 27.743 18.74l42.998 106.879c.562 1.402-1.032 2.712-2.256 1.832c-12.88-9.208-52.622-37.044-82.82-51.875c-12.952-6.35-27.55-3.3-36.732 7.82c-8.077 9.79-16.935 21.815-23.391 30.832a31.49 31.49 0 0 1-25.547 13.27a30.76 30.76 0 0 1-28.53-19.303L.116 2.135C-.48.648 1.359-.681 2.55.397C17.976 14.406 66.404 57.1 105.353 77.064"/></svg>');
 
 export const activeDirectory = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8v4M5 16v-4h14v4" fill="none" stroke="#0078d4" stroke-width="2"/><path d="M8 1h8v7H8zM1.500 16h7v7h-7zM15.500 16h7v7h-7z" fill="#0078d4"/></svg>');
-
-export const voice = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 2v20M14 7v10M18 4v16M22 10v4" fill="none" stroke="#1b3a8f" stroke-width="2.500" stroke-linecap="round"/></svg>');
-
-export const sms = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 2h22v16H11l-6 5v-5H1z" fill="#1b3a8f"/><path d="M7 10h.01M12 10h.01M17 10h.01" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>');
 
 export const database = svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#1b3a8f" stroke-width="2.5"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 2 4 3.500 9 3.500s9-1.500 9-3.500V5M3 12c0 2 4 3.500 9 3.500s9-1.500 9-3.500"/></g></svg>');

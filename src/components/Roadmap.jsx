@@ -26,7 +26,7 @@ function Job({ w }) {
   return (
     <li
       className={`${stop} grid gap-x-11 gap-y-5 pb-14 ${
-        Art ? "lg:grid-cols-[180px_1fr_300px] xl:grid-cols-[180px_1fr_400px]" : "lg:grid-cols-[180px_1fr]"
+        Art ? "lg:grid-cols-[170px_1fr_240px] xl:grid-cols-[180px_1fr_400px]" : "lg:grid-cols-[170px_1fr] xl:grid-cols-[180px_1fr]"
       }`}
     >
       <span aria-hidden="true" className={`${dot} ${w.current ? "bg-leaf" : "bg-white"}`} />
