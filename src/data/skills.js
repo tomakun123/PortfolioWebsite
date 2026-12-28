@@ -1,9 +1,10 @@
 // src/data/skills.js
-// The skills row on the home page: one column per group, in this order.
+// The Skills section on the home page: one row per group, in this order.
+// Logos come from src/data/techIcons.js by name.
 
 export const SKILL_GROUPS = [
     {
-        title: "Languages",
+        title: "Programming",
         skills: ["Python", "Java", "JavaScript", "TypeScript", "C++", "SQL"],
     },
 
@@ -14,11 +15,12 @@ export const SKILL_GROUPS = [
 
     {
         title: "Web and cloud",
-        skills: ["React", "Next.js", "Vue", "Flask", "Supabase", "Google Cloud Functions", "Cloudflare"],
+        skills: ["React", "Next.js", "Vue", "Flask", "Supabase", "Google Cloud", "Cloudflare"],
     },
+];
 
-    {
-        title: "I speak",
-        skills: ["English (native)", "French (fluent)", "Japanese (conversational)"],
-    },
+export const SPOKEN_LANGUAGES = [
+    { name: "English", level: "Native" },
+    { name: "French", level: "Fluent" },
+    { name: "Japanese", level: "Conversational" },
 ];
