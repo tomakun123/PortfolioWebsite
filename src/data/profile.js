@@ -5,8 +5,14 @@ export const PROFILE = {
     name: "Thomas Motais De Narbonne",
     shortName: "Thomas Motais", // top-left of the page
     nameLines: ["Thomas Motais", "De Narbonne"], // line break in the big heading
-    intro:
-        "Software engineer working toward machine learning and quantum computing. Co-founder of Ancad and computer science student at NYU Tandon.",
+    // One sentence under the name; words in **double asterisks** are blue
+    intro: "Software engineer building **AI-powered products** and exploring **machine learning** and **quantum computing**.",
+    // Quick facts under the intro, one line each
+    facts: [
+        { label: "Now", value: "Co-founder and founding engineer at Ancad" },
+        { label: "Before", value: "Equal Experts, GameOn Scheduler, Giorgio Armani" },
+        { label: "School", value: "Computer Science at NYU Tandon, graduating a semester early" },
+    ],
     photo: "/ProfilePicture.png",
 
     // Old dark design only. Removed with the old pages.
