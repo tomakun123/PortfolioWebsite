@@ -1,37 +1,24 @@
 // src/data/skills.js
-// Skills shown on the About page. Logos come from src/data/techIcons.js by
-// name; a name without a logo there shows a letter tile instead.
+// The skills row on the home page: one column per group, in this order.
 
 export const SKILL_GROUPS = [
     {
         title: "Languages",
-        skills: ["Python", "C++", "JavaScript", "TypeScript", "Java", "SQL (MySQL, PostgreSQL)"],
+        skills: ["Python", "Java", "JavaScript", "TypeScript", "C++", "SQL"],
     },
 
     {
-        title: "Frameworks & Cloud",
-        skills: ["React", "Next.js", "Flask", "Azure", "Google Cloud Functions", "Supabase"],
+        title: "AI, ML and quantum",
+        skills: ["scikit-learn", "pandas", "NumPy", "Qiskit", "Claude API", "Qwen 2.5", "Vapi"],
     },
 
     {
-        title: "Tools & AI",
-        skills: [
-            "Neo4j",
-            "Git/GitHub",
-            "Docker",
-            "Linux",
-            "PowerShell",
-            "n8n",
-            "Slack API",
-            "Chrome Extensions API",
-            "Jupyter",
-            "Anthropic API",
-        ],
+        title: "Web and cloud",
+        skills: ["React", "Next.js", "Vue", "Flask", "Supabase", "Google Cloud Functions", "Cloudflare"],
     },
-];
 
-export const SPOKEN_LANGUAGES = [
-    { code: "EN", name: "English", level: "Fluent" },
-    { code: "FR", name: "French", level: "Fluent" },
-    { code: "JA", name: "Japanese", level: "Fluent" },
+    {
+        title: "I speak",
+        skills: ["English (native)", "French (fluent)", "Japanese (conversational)"],
+    },
 ];
