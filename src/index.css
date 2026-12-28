@@ -33,6 +33,44 @@ html {
 html:has([data-theme="light"]) {
   background-color: white;
   color-scheme: light;
+  scroll-padding-top: 4rem; /* height of the sticky SiteHeader */
+}
+
+@media (width >= 40rem) {
+  html:has([data-theme="light"]) {
+    scroll-padding-top: 5.5rem;
+  }
+}
+
+/* SiteHeader: scrolling turns the qubit's arrow and fades in the bottom line.
+   Browsers without scroll timelines show both standing still. */
+.qubit-arrow {
+  transform: rotate(35deg);
+  transform-origin: 24px 24px;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .qubit-arrow {
+      animation: qubit-turn linear both;
+      animation-timeline: scroll();
+    }
+  }
+
+  .header-line {
+    animation: header-line linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+
+@keyframes qubit-turn {
+  from { transform: rotate(35deg); }
+  to { transform: rotate(395deg); }
+}
+
+@keyframes header-line {
+  from { border-color: transparent; }
 }
 
 @layer base {
