@@ -1,6 +1,8 @@
 import AncadArt from "./art/AncadArt";
 import EqualExpertsArt from "./art/EqualExpertsArt";
 import GameOnArt from "./art/GameOnArt";
+import ArmaniArt from "./art/ArmaniArt";
+import LinkIcon from "./LinkIcon";
 import TechLogos from "./TechLogos";
 import { WORKS } from "../data/works";
 import { renderEmphasis } from "../utils/renderEmphasis";
@@ -12,6 +14,7 @@ const ART = {
   ancad: AncadArt,
   "equal-experts-swe": EqualExpertsArt,
   "gameon-scheduler-sde": GameOnArt,
+  "giorgio-armani-it": ArmaniArt,
 };
 
 // Each stop draws the line down to the next one, and the last stop ends it
@@ -25,8 +28,8 @@ function Job({ w }) {
 
   return (
     <li
-      className={`${stop} grid gap-x-11 gap-y-5 pb-14 ${
-        Art ? "lg:grid-cols-[170px_1fr_240px] xl:grid-cols-[180px_1fr_400px]" : "lg:grid-cols-[170px_1fr] xl:grid-cols-[180px_1fr]"
+      className={`${stop} grid gap-x-11 gap-y-5 pb-12 ${
+        Art ? "lg:grid-cols-[170px_1fr_240px] xl:grid-cols-[180px_1fr_340px]" : "lg:grid-cols-[170px_1fr] xl:grid-cols-[180px_1fr]"
       }`}
     >
       <span aria-hidden="true" className={`${dot} ${w.current ? "bg-leaf" : "bg-white"}`} />
@@ -60,6 +63,21 @@ function Job({ w }) {
             <li key={h}>{renderEmphasis(h, "font-semibold")}</li>
           ))}
         </ul>
+
+        {w.site && (
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 sm:text-lg">
+            <a
+              href={w.site.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 py-2 font-semibold text-cobalt underline decoration-2 underline-offset-4 hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+            >
+              {w.site.label}
+              <LinkIcon name="visit" className="size-[0.8em]" />
+            </a>
+            {w.site.note && <span className="text-sm text-muted">{w.site.note}</span>}
+          </p>
+        )}
       </div>
 
       {Art && (

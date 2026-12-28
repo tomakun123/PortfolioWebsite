@@ -1,7 +1,7 @@
 import { iconFor } from "../data/techIcons";
 
 // One logo. `white` draws it in one color, for dark backgrounds.
-export function TechLogo({ name, white = false, size = "size-9 sm:size-10" }) {
+export function TechLogo({ name, white = false, size = "size-9" }) {
   const icon = iconFor(name);
 
   if (icon?.src) return <img src={icon.src} alt="" className={`${size} shrink-0 object-contain`} />;
@@ -25,7 +25,7 @@ export function TechLogo({ name, white = false, size = "size-9 sm:size-10" }) {
 // A row of large logos with names, so the tools can be seen without reading
 export default function TechLogos({ names, white = false }) {
   return (
-    <ul aria-label="Tools used" className="flex flex-wrap gap-x-6 gap-y-4 lg:gap-x-4 xl:gap-x-6">
+    <ul aria-label="Tools used" className="flex flex-wrap gap-x-6 gap-y-4 lg:gap-x-3 xl:gap-x-6">
       {names.map((name) => (
         <li key={name} className="flex flex-col items-center gap-2 text-sm font-semibold">
           <TechLogo name={name} white={white} />
