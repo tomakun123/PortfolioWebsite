@@ -3,6 +3,69 @@
 // Set this once and reuse it everywhere
 export const GITHUB_USERNAME = "tomakun123";
 
+// The three tiles in the Projects band. Facts come from the resume PDF.
+//   id         - also picks the illustration in src/components/ProjectsBand.jsx
+//   repo       - adds a "View code" link; leave it out for private projects
+//   artCaption - line under the illustration; say so when its data is made up
+export const MAIN_PROJECTS = [
+    {
+        id: "quantum-svm",
+        name: "Quantum vs. classical SVM",
+        summary:
+            "A quantum kernel against a classical one on breast cancer diagnosis: 89% against 95% accuracy with 100 training samples.",
+        stack: ["Qiskit"],
+        repo: "https://github.com/tomakun123/Quantum_Programming_Project",
+        artCaption: "The feature-map circuit on two qubits",
+    },
+
+    {
+        id: "etf-classifier",
+        name: "Next-day ETF classifier",
+        summary:
+            "72 models tuned on 2,082 trading days. The best reached 57.1% validation accuracy against a 54.8% baseline.",
+        stack: ["Python", "scikit-learn", "pandas"],
+        repo: "https://github.com/tomakun123/Machine_Learning_Project",
+        artCaption: "Illustration, not real trading data",
+    },
+
+    {
+        id: "video-pipeline",
+        name: "Automated video pipeline",
+        summary:
+            "Makes and posts short videos by itself: 700+ so far, with render time cut from about 19 minutes to 17 seconds.",
+        stack: ["n8n", "FFmpeg", "Self-hosted LLMs"],
+        artCaption: "Illustration, not real frames",
+    },
+];
+
+// The short list under the tiles
+export const SMALL_PROJECTS = [
+    {
+        name: "Caffeinated Windows",
+        summary: "Tray app that keeps a PC awake",
+        repo: "https://github.com/tomakun123/caffeinated-windows",
+    },
+    {
+        name: "Air Ticket Reservation",
+        summary: "Flight search and booking prototype",
+        repo: "https://github.com/evandong1976/Air-Ticket-Reservation",
+    },
+    {
+        name: "YouTube Video Transformation",
+        summary: "Turns long videos into posts and reels",
+        repo: "https://github.com/Manasee27/Youtube-Video-Transformation-and-Recommendations-Algorithm",
+    },
+    {
+        name: "Education hackathon winner",
+        summary: "Built within the time limit",
+        repo: "https://github.com/tomakun123/hackathon5.22",
+    },
+];
+
+// ---------------------------------------------------------------------------
+// Everything below is for the old Projects page only and is removed with it.
+// ---------------------------------------------------------------------------
+
 // Category tabs on the Projects page. A project can be in several.
 export const CATEGORIES = [
   { id: "ai", label: "AI & Automation" },
@@ -23,7 +86,6 @@ export const PROJECTS = [
         id: "Ancad",
         name: "Ancad — AI Networking Platform",
         tagline: "AI networking platform for students",
-        status: "In Development",
         categories: ["ai", "web"],
         points: [
             "Captures contacts from LinkedIn with a **published Chrome extension** and finds a verified email",
@@ -48,7 +110,7 @@ export const PROJECTS = [
         points: [
             "**700+ videos** on YouTube and Instagram, **100,000+ views**, no manual editing",
             "Local **Qwen 2.5 14B** writes stories; TTS, Whisper and FFmpeg render each video",
-            "Self-hosted **n8n** schedules runs; GPU + CPU rendering cut runtime **35%**",
+            "Self-hosted **n8n** schedules runs; rendering on FFmpeg with NVIDIA NVENC cut render time **~70x**",
         ],
         stack: ["Python", "n8n", "Qwen 2.5 14B", "Whisper", "MoviePy", "FFmpeg", "YouTube API", "Cloudflare"],
         featured: true,

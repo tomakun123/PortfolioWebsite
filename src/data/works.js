@@ -1,39 +1,43 @@
 // src/data/works.js
 //
-// Each role renders as an always-open card on the Work page, newest first.
-//   logo      - file in public/logos/ (or wordmark: "gameon"); otherwise a monogram
-//   summary   - one sentence a skimmer can read instead of the bullets
-//   highlights - max 4; wrap key numbers/tech in **double asterisks** to highlight them
-//   current   - shows a "Current" pill and a pulsing timeline dot
-//   links     - [{ label, href }]; hrefs starting with "/" stay on this site
-//   other     - shows the role in the compact "Other experience" list (summary only)
+// Jobs on the home page roadmap, newest first. Facts come from the resume PDF.
+//   logoDark   - file in public/logos/ for white pages; without one the name is shown
+//   highlights - 2 to 4 results; wrap key words in **double asterisks** for bold
+//   stack      - tools, shown as one line of text
+//   current    - fills the dot on the line green
+//   artCaption - line under the illustration (pictures live in src/components/Roadmap.jsx)
+//   other      - leaves the role off the roadmap
+//
+// Old Work page only, removed with it: logo, wordmark, summary, links, other
+
+// The last stop on the roadmap
+export const EDUCATION = {
+    school: "New York University, Tandon School of Engineering",
+    degree: "B.S. in Computer Science, minors in Mathematics and Quantum Technology",
+    date: "Sep 2024 – Dec 2027",
+    gpa: "3.5",
+};
 
 export const WORKS = [
     {
         id: "ancad",
         company: "Ancad",
-        role: "Founder & Developer",
+        role: "Co-Founder & Founding Engineer",
+        location: "New Jersey",
         date: "Jul 2026 – Present",
         logo: "/logos/ancad.png",
+        logoDark: "/logos/ancad-dark.png",
         current: true,
         summary:
-            "Building an AI networking platform that helps students find professionals and send personal outreach for internships and coffee chats.",
+            "Building an AI networking platform that helps students network for internships.",
         highlights: [
-            "Engineering an AI-powered networking platform (**Next.js, Supabase, Claude**) that enriches each contact and drafts a personal email for that one person.",
-            "Built a scraper and ingestion pipeline aggregating **9,000+ US internship listings**, served through a standalone API at internships.ancad.org to keep the main app's storage and queries lean.",
-            "Published a **Chrome extension** that captures LinkedIn profiles and connects them to Ancad's contact-enrichment and outreach tools.",
-            "AI-personalized emails open as **pre-filled Gmail drafts**, so users review and send every message themselves.",
+            "Launched a production platform and Chrome extension that help students network for internships, with **9,000+ listings**.",
+            "Built Stripe billing that repairs itself: an hourly job catches **missed payment events** and corrects them.",
+            "Closed **two security gaps** that let users reach each other’s data.",
+            "Built the Claude pipeline that writes each outreach email from verified contact details.",
         ],
-        stack: [
-            "Next.js",
-            "TypeScript",
-            "Supabase",
-            "Anthropic API",
-            "Playwright",
-            "Chrome Extensions API",
-            "Stripe",
-            "Railway",
-        ],
+        stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Claude API"],
+        artCaption: "Illustration with a sample name",
         links: [
             { label: "View project", href: "/projects" },
             { label: "ancad.org", href: "https://ancad.org" },
@@ -47,25 +51,16 @@ export const WORKS = [
         location: "London, UK",
         date: "Aug 2026",
         logo: "/logos/equal-experts.svg",
+        logoDark: "/logos/equal-experts-dark.svg",
         summary:
             "Extended an internal timesheet reminder system with Slack notifications, from the data layer to the admin UI.",
         highlights: [
-            "Extended an email-only timesheet reminder system using Python, Google Cloud Functions, Java, and Vue, adding a **Slack notification channel** for client reminders.",
-            "Resolved employee IDs to Slack accounts using **Cypher and Neo4j**, eliminating notification mismatches caused by duplicate or unmatched accounts.",
-            "Built a **TDD-driven admin tool** using Python, Java, and Vue/TypeScript, enabling developers to trigger and verify test Slack notifications across the full stack.",
-            "Developed **unit and integration tests** with structured error handling, validating recipient resolution, message delivery, and failure scenarios end-to-end.",
+            "Added **Slack delivery** to the timesheet reminder service used by the company’s consultants.",
+            "Matched employees to Slack accounts in Neo4j and rejected unclear matches, so reminders don’t go to the wrong person.",
+            "Worked test-first and resolved **12 review findings**, 5 of them high-severity, before release.",
         ],
-        stack: [
-            "Python",
-            "Java",
-            "Vue",
-            "TypeScript",
-            "Google Cloud Functions",
-            "Neo4j",
-            "Cypher",
-            "Slack API",
-            "TDD",
-        ],
+        stack: ["Python", "Java", "Vue", "TypeScript", "Google Cloud Functions", "Neo4j"],
+        artCaption: "Illustration with sample messages",
     },
 
     {
@@ -76,20 +71,14 @@ export const WORKS = [
         date: "Jan 2026 – May 2026",
         wordmark: "gameon",
         summary:
-            "Built AI voice agents and data tooling for a court-sports scheduling startup.",
+            "Built AI calling agents and data tooling for a scheduling startup.",
         highlights: [
-            "Engineered **AI-powered outbound calling agents with Vapi**, migrating from Twilio to improve flexibility and reduce costs; automated product-demo scheduling across **5 facility verticals**.",
-            "Developed real-time conversation logic that adapted agent responses to client dialogue and triggered **automated SMS confirmations and reminders**.",
-            "Built an automated **Excel/CSV data-cleaning pipeline** with configurable column selection and null-value handling, reducing manual contact-list preparation.",
+            "Built **AI phone agents** that make outbound calls and book product demos across five types of facility.",
+            "Designed conversation logic that adapts to the client in real time and sends SMS reminders.",
+            "Cut contact-list preparation from **20–30 minutes to about 5** per file.",
         ],
-        stack: [
-            "Vapi",
-            "Twilio",
-            "Voice AI",
-            "SMS Automation",
-            "Python",
-            "Excel/CSV",
-        ],
+        stack: ["Vapi", "Twilio"],
+        artCaption: "Illustration with a sample line",
     },
 
     {
@@ -99,24 +88,14 @@ export const WORKS = [
         location: "New York, NY",
         date: "Jun 2025 – Jul 2025",
         logo: "/logos/armani.svg",
+        logoDark: "/logos/armani-dark.svg",
         summary:
             "Supported IT operations for Armani's retail stores across the Americas.",
         highlights: [
-            "Provisioned users and devices across the Americas using **Active Directory, Azure, and Microsoft 365**, managing role-based access, employee identifiers, and F3/E5 licensing for enterprise tools such as Outlook and Teams.",
-            "Imaged and configured laptops from scratch using scripted USB workflows and **PDQ Deploy** to wipe data, remove bloatware, and push required applications at scale.",
-            "Set up retail store infrastructure from the ground up for **9 Macy’s locations**, including laptops, iPads, Zebra and HP printers, Wi-Fi hubs, RFID scanners, and associated peripherals.",
-            "Designed and implemented a **JotForm-based tracking system** to replace email-based gift card requests, improving request visibility, reducing errors, and preventing lost information.",
+            "Set up the technology for **9 Macy’s store locations**, from laptops and iPads to printers and RFID scanners.",
+            "Managed accounts, devices and licenses across the Americas.",
         ],
-        stack: [
-            "Active Directory",
-            "Azure",
-            "Microsoft 365",
-            "PDQ Deploy",
-            "Zscaler",
-            "Cisco",
-            "JotForm",
-            "Powershell",
-        ],
+        stack: ["Azure", "Active Directory", "Microsoft 365"],
     },
 
     {
