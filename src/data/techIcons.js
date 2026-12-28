@@ -1,6 +1,7 @@
 // src/data/techIcons.js
 // One place mapping a technology's display name to its simple-icons logo
-// (https://simpleicons.org). Names not listed here render as a letter tile.
+// (https://simpleicons.org), or to one in extraLogos.js when simple-icons
+// doesn't have it. Names not listed here render as a letter tile.
 import {
     siPython,
     siCplusplus,
@@ -29,10 +30,20 @@ import {
     siGooglechrome,
     siJupyter,
     siAnthropic,
+    siClaude,
+    siVuedotjs,
+    siCisco,
+    siJunit5,
+    siNvidia,
+    siQiskit,
+    siScikitlearn,
+    siPandas,
+    siNumpy,
     siQwen,
     siFfmpeg,
     siYoutube,
 } from "simple-icons";
+import * as extra from "./extraLogos";
 
 const TECH_ICONS = {
     "Python": siPython,
@@ -63,6 +74,29 @@ const TECH_ICONS = {
     "Chrome Extensions API": siGooglechrome,
     "Jupyter": siJupyter,
     "Anthropic API": siAnthropic,
+    "Claude API": siClaude,
+    "Vue": siVuedotjs,
+    "Google Cloud": siGooglecloud,
+    "Chrome Extensions": siGooglechrome,
+    "Cisco": siCisco,
+    "JUnit": siJunit5,
+    "NVIDIA": siNvidia,
+    "Qiskit": siQiskit,
+    "scikit-learn": siScikitlearn,
+    "pandas": siPandas,
+    "NumPy": siNumpy,
+    "SQL": { src: extra.database },
+    "Qwen 2.5": siQwen,
+    "Slack": { src: extra.slack },
+    "Vapi": { src: extra.vapi },
+    "Twilio": { src: extra.twilio },
+    "Voice AI": { src: extra.voice },
+    "SMS": { src: extra.sms },
+    "Excel/CSV": { src: extra.excel },
+    "Azure": { src: extra.azure },
+    "Active Directory": { src: extra.activeDirectory },
+    "Microsoft 365": { src: extra.microsoft },
+    "PowerShell": { src: extra.powershell },
     "Qwen 2.5 14B": siQwen,
     "FFmpeg": siFfmpeg,
     "YouTube API": siYoutube,

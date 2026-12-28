@@ -13,7 +13,7 @@ export const MAIN_PROJECTS = [
         name: "Quantum vs. classical SVM",
         summary:
             "A quantum kernel against a classical one on breast cancer diagnosis: 89% against 95% accuracy with 100 training samples.",
-        stack: ["Qiskit"],
+        stack: ["Python", "Qiskit"],
         repo: "https://github.com/tomakun123/Quantum_Programming_Project",
         artCaption: "The feature-map circuit on two qubits",
     },
@@ -33,7 +33,7 @@ export const MAIN_PROJECTS = [
         name: "Automated video pipeline",
         summary:
             "Makes and posts short videos by itself: 700+ so far, with render time cut from about 19 minutes to 17 seconds.",
-        stack: ["n8n", "FFmpeg", "Self-hosted LLMs"],
+        stack: ["Python", "n8n", "FFmpeg", "Qwen 2.5", "NVIDIA"],
         artCaption: "Illustration, not real frames",
     },
 ];

@@ -1,7 +1,8 @@
 import AncadArt from "./art/AncadArt";
 import EqualExpertsArt from "./art/EqualExpertsArt";
 import GameOnArt from "./art/GameOnArt";
-import { WORKS, EDUCATION } from "../data/works";
+import TechLogos from "./TechLogos";
+import { WORKS } from "../data/works";
 import { renderEmphasis } from "../utils/renderEmphasis";
 
 const ROLES = WORKS.filter((w) => !w.other);
@@ -13,9 +14,9 @@ const ART = {
   "gameon-scheduler-sde": GameOnArt,
 };
 
-// Each stop draws the line down to the next one, so the line always fits
+// Each stop draws the line down to the next one, and the last stop ends it
 const stop =
-  "relative pl-12 sm:pl-16 before:absolute before:bottom-0 before:left-[10px] before:top-4 before:w-1.5 before:bg-cobalt sm:before:left-[13px] sm:before:w-2";
+  "relative pl-12 sm:pl-16 before:absolute before:bottom-0 before:left-[10px] before:top-4 before:w-1.5 before:bg-cobalt sm:before:left-[13px] sm:before:w-2 last:pb-0 last:before:hidden";
 const dot =
   "absolute left-0 top-0 size-[26px] rounded-full border-[6px] border-cobalt sm:size-[34px] sm:border-8";
 
@@ -36,7 +37,7 @@ function Job({ w }) {
       </p>
 
       <div>
-        {/* The heading below names the company, so the logo is decorative */}
+        {/* The heading below names the company for screen readers */}
         {w.logoDark ? (
           <img src={w.logoDark} alt="" className="h-9 max-w-48 object-contain object-left" />
         ) : (
@@ -47,16 +48,18 @@ function Job({ w }) {
 
         <h3 className="mt-3 text-xl font-semibold leading-snug">
           {w.role}
-          <span className={w.logoDark ? "" : "sr-only"}>, {w.company}</span>
+          <span className="sr-only">, {w.company}</span>
         </h3>
 
-        <ul className="mt-2.5 list-disc space-y-2 pl-5 sm:text-lg sm:leading-normal">
+        <div className="mb-5 mt-4">
+          <TechLogos names={w.stack} />
+        </div>
+
+        <ul className="list-disc space-y-2 pl-5 sm:text-lg sm:leading-normal">
           {w.highlights.map((h) => (
             <li key={h}>{renderEmphasis(h, "font-semibold")}</li>
           ))}
         </ul>
-
-        <p className="mt-3 text-muted">{w.stack.join(", ")}</p>
       </div>
 
       {Art && (
@@ -69,7 +72,7 @@ function Job({ w }) {
   );
 }
 
-// Experience: one line through every job, newest first, ending at school
+// Experience: one line through every job, newest first
 export default function Roadmap() {
   return (
     <section
@@ -86,15 +89,6 @@ export default function Roadmap() {
         {ROLES.map((w) => (
           <Job key={w.id} w={w} />
         ))}
-
-        <li className="relative pl-12 sm:pl-16">
-          <span aria-hidden="true" className={`${dot} bg-cobalt`} />
-          <h3 className="text-xl font-[650] leading-snug sm:text-2xl">{EDUCATION.school}</h3>
-          <p className="mt-1 sm:text-lg">{EDUCATION.degree}</p>
-          <p className="text-muted">
-            {EDUCATION.date}, GPA {EDUCATION.gpa}
-          </p>
-        </li>
       </ol>
     </section>
   );

@@ -3,20 +3,12 @@
 // Jobs on the home page roadmap, newest first. Facts come from the resume PDF.
 //   logoDark   - file in public/logos/ for white pages; without one the name is shown
 //   highlights - 2 to 4 results; wrap key words in **double asterisks** for bold
-//   stack      - tools, shown as one line of text
+//   stack      - tools, shown as logos; add a logo in src/data/techIcons.js
 //   current    - fills the dot on the line green
 //   artCaption - line under the illustration (pictures live in src/components/Roadmap.jsx)
 //   other      - leaves the role off the roadmap
 //
 // Old Work page only, removed with it: logo, wordmark, summary, links, other
-
-// The last stop on the roadmap
-export const EDUCATION = {
-    school: "New York University, Tandon School of Engineering",
-    degree: "B.S. in Computer Science, minors in Mathematics and Quantum Technology",
-    date: "Sep 2024 – Dec 2027",
-    gpa: "3.5",
-};
 
 export const WORKS = [
     {
@@ -36,7 +28,7 @@ export const WORKS = [
             "Closed **two security gaps** that let users reach each other’s data.",
             "Built the Claude pipeline that writes each outreach email from verified contact details.",
         ],
-        stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Claude API"],
+        stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Claude API", "Chrome Extensions"],
         artCaption: "Illustration with a sample name",
         links: [
             { label: "View project", href: "/projects" },
@@ -59,7 +51,7 @@ export const WORKS = [
             "Matched employees to Slack accounts in Neo4j and rejected unclear matches, so reminders don’t go to the wrong person.",
             "Worked test-first and resolved **12 review findings**, 5 of them high-severity, before release.",
         ],
-        stack: ["Python", "Java", "Vue", "TypeScript", "Google Cloud Functions", "Neo4j"],
+        stack: ["Python", "Java", "Vue", "TypeScript", "Google Cloud", "Neo4j", "Slack", "JUnit"],
         artCaption: "Illustration with sample messages",
     },
 
@@ -77,7 +69,7 @@ export const WORKS = [
             "Designed conversation logic that adapts to the client in real time and sends SMS reminders.",
             "Cut contact-list preparation from **20–30 minutes to about 5** per file.",
         ],
-        stack: ["Vapi", "Twilio"],
+        stack: ["Python", "Vapi", "Voice AI", "Twilio", "SMS", "Excel/CSV"],
         artCaption: "Illustration with a sample line",
     },
 
@@ -95,7 +87,7 @@ export const WORKS = [
             "Set up the technology for **9 Macy’s store locations**, from laptops and iPads to printers and RFID scanners.",
             "Managed accounts, devices and licenses across the Americas.",
         ],
-        stack: ["Azure", "Active Directory", "Microsoft 365"],
+        stack: ["Azure", "Active Directory", "Microsoft 365", "PowerShell", "Cisco"],
     },
 
     {

@@ -1,6 +1,7 @@
 import QuantumArt from "./art/QuantumArt";
 import EtfArt from "./art/EtfArt";
 import VideoArt from "./art/VideoArt";
+import TechLogos from "./TechLogos";
 import { MAIN_PROJECTS, SMALL_PROJECTS } from "../data/projects";
 
 // Matches `id` in MAIN_PROJECTS
@@ -21,9 +22,11 @@ function Tile({ p }) {
       <p className="mt-2 text-sm text-muted-light">{p.artCaption}</p>
       <h3 className="mt-5 text-2xl font-[650] leading-tight">{p.name}</h3>
       <p className="mt-2 sm:text-lg sm:leading-normal">{p.summary}</p>
-      <p className="mt-3 text-muted-light">{p.stack.join(", ")}</p>
+      <div className="mt-5">
+        <TechLogos names={p.stack} white />
+      </div>
       {p.repo && (
-        <a href={p.repo} target="_blank" rel="noreferrer" className={`mt-2 inline-block py-1 font-semibold ${link}`}>
+        <a href={p.repo} target="_blank" rel="noreferrer" className={`mt-4 inline-block py-1 font-semibold ${link}`}>
           View code<span className="sr-only"> for {p.name}</span>
         </a>
       )}
