@@ -11,12 +11,36 @@
 
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Redesign: the tokens above are only for the old dark pages */
+  --color-cobalt: #1b3a8f;
+  --color-navy: #13224f;
+  --color-leaf: #5fd394;
+  --color-coal: #14171f; /* body text */
+  --color-muted: #5b6070; /* small text on white */
+  --color-muted-light: #b9c4e4; /* small text on navy */
+
+  --font-instrument: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--color-ink);
   color-scheme: dark;
+}
+
+/* Redesigned pages are light. Becomes the default once the dark pages are gone. */
+html:has([data-theme="light"]) {
+  background-color: white;
+  color-scheme: light;
+}
+
+@layer base {
+  /* Keyboard focus ring in the text color, so it shows on white, navy and green */
+  [data-theme="light"] :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
 }
 
 ::selection {
