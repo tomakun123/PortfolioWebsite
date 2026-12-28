@@ -1,35 +1,21 @@
-# Thomas Motais — Portfolio Website
+# Thomas Motais De Narbonne | Portfolio
 
-My personal portfolio: about me, work experience, projects, coursework, resume, and links.
+[Visit the portfolio](https://thomasmotaisportfolio.net) · [Projects & coursework](https://thomasmotaisportfolio.net/projects) · [Work experience](https://thomasmotaisportfolio.net/work)
 
-**Live site:** [thomasmotaisportfolio.net](https://thomasmotaisportfolio.net)
+I'm a computer science student at NYU Tandon. I built this site to share what I've worked on, the tools I've used, and what I'm studying.
 
-## Live site
+The projects page lets visitors filter my work by AI, web development, or tools. Each card highlights what I built and the technologies behind it. For public repositories, the site pulls the latest update date directly from GitHub.
 
-The site is at **https://thomasmotaisportfolio.net** and is hosted on [Hostinger](https://www.hostinger.com/). It serves the static production build (`dist/`) of this repo, deployed automatically on every push to `main` (see [Deploying](#deploying)).
+## How it works
 
-## Tech stack
+- **React 19 and React Router 7** handle navigation. [App.jsx](src/App.jsx) defines the routes and keeps the header and footer consistent across pages.
+- **Tailwind CSS 4** handles styling. The [global stylesheet](src/index.css) defines the theme, fonts, and colors.
+- **JavaScript data files** keep portfolio content separate from the components that display it. A [custom hook](src/hooks/useGithubRepoMeta.js) fetches public repository metadata without an API key.
+- **Vite 7** runs the development server and builds the site into static files for Hostinger.
 
-- [React 19](https://react.dev/): UI
-- [React Router 7](https://reactrouter.com/): page routing
-- [Vite 7](https://vite.dev/): dev server and build tool
-- [Tailwind CSS 4](https://tailwindcss.com/): styling
-- [react-markdown](https://github.com/remarkjs/react-markdown) + [remark-gfm](https://github.com/remarkjs/remark-gfm): Markdown rendering
-- [GitHub REST API](https://docs.github.com/en/rest/repos/repos#get-a-repository): fetches live repo metadata for project cards (no API key needed)
+## Run locally
 
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) **20.19+** or **22.12+** (Vite 7 requires this; Node 22 LTS or newer is recommended)
-- npm (comes with Node)
-- [Git](https://git-scm.com/)
-
-Check your versions with:
-
-```bash
-node -v
-```
-
-## Quick start
+Install Git, npm, and Node.js 20.19+ on the 20.x line or 22.12+.
 
 ```bash
 git clone https://github.com/tomakun123/PortfolioWebsite.git
@@ -38,130 +24,44 @@ npm run setup
 npm run dev
 ```
 
-Then open http://localhost:5173.
+The setup script checks your Node.js version and installs dependencies. Open [localhost:5173](http://localhost:5173) or use the URL Vite prints if that port is busy.
 
-`npm run setup` checks your Node version, installs dependencies, and lists the next commands. It's the same as running `npm install` yourself, plus the version check.
+## Update the portfolio
 
-## Running locally
-
-| Command | What it does |
+| Content | Where to edit |
 | --- | --- |
-| `npm run setup` | Checks the Node version and installs dependencies |
-| `npm run dev` | Starts the dev server with hot reload at http://localhost:5173 |
-| `npm run build` | Builds the production site into `dist/` |
-| `npm run preview` | Serves the `dist/` build at http://localhost:4173 (run `build` first) |
-| `npm run lint` | Runs ESLint over the project |
+| Bio, contact links, and resume path | [profile.js](src/data/profile.js) |
+| Work experience | [works.js](src/data/works.js) |
+| Project cards and filters | [projects.js](src/data/projects.js) |
+| Courses and current semester | [coursework.js](src/data/coursework.js) |
+| Skills, languages, and icons | [skills.js](src/data/skills.js) and [techIcons.js](src/data/techIcons.js) |
+| Resume PDF, profile photo, and logos | [public/](public/) |
 
-**Viewing on your phone:** run `npm run dev -- --host`. Vite then prints a `Network:` URL (like `http://192.168.x.x:5173`) that you can open from any device on the same Wi-Fi.
+To add a project, copy an entry in `PROJECTS` and give it a unique `id`. Update the name, tagline, year, stack, and up to three bullet points. Choose one or more categories from `ai`, `web`, and `tools`. Set `featured` to `true` to place the card ahead of regular entries.
 
-**Port already in use?** Vite will pick the next free port automatically and print it. To choose one yourself, run `npm run dev -- --port 3000`.
+For a public project, set `repo` to the repository name and add `owner` if it belongs to another account. Omit `repo` for private projects. The first entry in `links` becomes the primary button.
 
-## Pages
-
-| URL | Page | File |
-| --- | --- | --- |
-| `/` | About me + Contact | [`src/pages/HomePage.jsx`](src/pages/HomePage.jsx) |
-| `/work` | Work Experience | [`src/pages/WorkPage.jsx`](src/pages/WorkPage.jsx) |
-| `/projects` | Projects & Coursework | [`src/pages/ProjectsPage.jsx`](src/pages/ProjectsPage.jsx) |
-| anything else | 404 page | [`src/pages/NotFoundPage.jsx`](src/pages/NotFoundPage.jsx) |
-
-Routes are defined in [`src/App.jsx`](src/App.jsx), which also holds the shared layout (header, footer, copy-to-clipboard toast). To add a page, create it in `src/pages/`, add a `<Route>` in `App.jsx`, and add a link to `NAV` in [`src/components/Header.jsx`](src/components/Header.jsx).
-
-## Project structure
-
-```
-PortfolioWebsite/
-├── index.html              # HTML entry point, default page title and SEO meta tags
-├── public/                 # Static files served as-is from the site root
-│   ├── .htaccess           # Sends /work, /projects, etc. to index.html on Hostinger
-│   ├── favicon.svg
-│   ├── ProfilePicture.png
-│   ├── Thomas Motais De Narbonne Resume.pdf
-│   ├── icons/              # Contact/link icons (email, GitHub, LinkedIn, resume)
-│   └── tech/               # Tech stack logos
-├── scripts/
-│   └── setup.js            # `npm run setup`
-├── src/
-│   ├── main.jsx            # React entry point (wraps the app in BrowserRouter)
-│   ├── App.jsx             # Layout + routes
-│   ├── index.css           # Tailwind import and global styles
-│   ├── pages/              # One file per page (see Pages above)
-│   ├── components/         # Header, cards, coursework section, toast, etc.
-│   ├── data/
-│   │   ├── projects.js     # Links, GitHub username, project list
-│   │   ├── works.js        # Work experience
-│   │   └── coursework.js   # Courses, degree line, current term
-│   └── hooks/
-│       ├── useGithubRepoMeta.js  # Fetches repo metadata from GitHub
-│       └── usePageTitle.js       # Sets the browser tab title per page
-├── vite.config.js
-├── tailwind.config.js
-└── eslint.config.js
-```
-
-## Updating content
-
-Most of the content is plain data, so updating it rarely touches components.
-
-| To change... | Edit |
-| --- | --- |
-| Projects | `PROJECTS` in [`src/data/projects.js`](src/data/projects.js) (see the field list below) |
-| Work experience | `WORKS` in [`src/data/works.js`](src/data/works.js) |
-| Coursework | `COURSEWORK` in [`src/data/coursework.js`](src/data/coursework.js). Mark current courses with `status: "in-progress"` and update `CURRENT_TERM` each semester |
-| Name, school, About Me text | `PROFILE` in [`src/data/profile.js`](src/data/profile.js) |
-| Company logos under About Me | `PROFILE.experience` in [`src/data/profile.js`](src/data/profile.js), with logo files in `public/logos/` |
-| Email / GitHub / LinkedIn / resume links | `CONTACT` in [`src/data/profile.js`](src/data/profile.js) |
-| Skills & Tech Stack | `SKILL_GROUPS` and `SPOKEN_LANGUAGES` in [`src/data/skills.js`](src/data/skills.js). Skills are plain names; logos come from [`src/data/techIcons.js`](src/data/techIcons.js) ([simple-icons](https://simpleicons.org)), and unlisted names show a letter tile |
-| GitHub username used for repo metadata | `GITHUB_USERNAME` in [`src/data/projects.js`](src/data/projects.js) |
-| Resume PDF | Replace the file in `public/` (keep the filename, or update `CONTACT.resume`) |
-| Profile picture | Replace `public/ProfilePicture.png` |
-| Favicon (browser tab icon) | `public/favicon.svg` |
-| Theme colors and fonts | The `@theme` block in [`src/index.css`](src/index.css); background glow in [`src/components/Haze.jsx`](src/components/Haze.jsx) |
-| Page title / SEO description | [`index.html`](index.html) |
-
-Each project in `PROJECTS` uses these fields:
-
-| Field | Required | What it's for |
-| --- | --- | --- |
-| `id`, `name`, `tagline`, `year` | Yes | Card title, one-line subtitle and year |
-| `points` | Yes | Up to 3 short bullets. Wrap key numbers or tech in `**double asterisks**` to highlight them |
-| `stack` | Yes | The **Built with** logo chips. Names listed in [`src/data/techIcons.js`](src/data/techIcons.js) get a logo; others get a letter tile |
-| `categories` | Yes | Which tabs the project shows under: any of `ai`, `web`, `tools` (defined in `CATEGORIES`) |
-| `featured` | Yes | Featured projects sort first and get a "Featured" badge |
-| `status` | No | A small badge, e.g. `"In Development"` |
-| `links` | No | Link buttons: `[{ label: "Live site", href: "https://..." }]`. The first one is the big primary button |
-| `repo` | No | GitHub repo name. Adds a GitHub button (after `links`) and an "Updated" date from the GitHub API. Leave it out for private repos |
-| `owner` | No | GitHub owner of `repo`, if it isn't you (defaults to `GITHUB_USERNAME`) |
-
-## Building for production
+## Check the production build
 
 ```bash
+npm run lint
 npm run build
+npm run preview
 ```
 
-This creates `dist/`, a folder of static HTML, CSS, JS, and assets. Run `npm run preview` to check the build locally.
+Open [localhost:4173](http://localhost:4173) to review the generated `dist/` folder. Check the project filters, resume link, and navigation before publishing.
 
-## Deploying
+## Deployment
 
-The live site at https://thomasmotaisportfolio.net updates automatically. Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which:
+Each push to `main` runs the [GitHub Actions workflow](.github/workflows/deploy.yml). Once linting and the production build pass, the workflow uploads `dist/` to Hostinger. To redeploy the same commit, select **Deploy to Hostinger → Run workflow** in [Actions](https://github.com/tomakun123/PortfolioWebsite/actions).
 
-1. installs dependencies and runs `npm run lint` and `npm run build` (if either fails, nothing is uploaded), then
-2. uploads `dist/`, including the hidden `.htaccess`, to Hostinger over FTP. Only changed files are sent after the first deploy, and nothing on the server is deleted.
+<details>
+<summary>Hostinger configuration and troubleshooting</summary>
 
-Watch a deploy under **Actions** on GitHub. To redeploy without a new commit, open **Actions → Deploy to Hostinger → Run workflow**.
+Set the repository secrets `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` in GitHub Actions. If the FTP account starts in the domain's home directory, set the repository variable `FTP_SERVER_DIR` to `public_html/`. Leave it unset if the account already opens in `public_html`.
 
-### One-time setup
+If refreshing `/work` or `/projects` returns a 404, check that [public/.htaccess](public/.htaccess) reached the web root. It directs requests to `index.html` so React Router can load the requested page.
 
-1. **Back up the current site:** in hPanel, open **Websites → Manage → File Manager**, right-click `public_html`, choose **Compress**, and download the zip.
-2. **Get FTP details:** in hPanel, open **Files → FTP Accounts**. Note the FTP hostname and username, and set a password. Check the account's directory:
-   - if it is `public_html`, nothing else is needed;
-   - if it is the domain's home folder, also add a repository **variable** `FTP_SERVER_DIR` with the value `public_html/`.
-3. **Add the secrets on GitHub:** in the repo, open **Settings → Secrets and variables → Actions** and add three repository secrets: `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`.
+If a successful deployment still shows an older version, clear the Hostinger CDN cache and hard-refresh the page.
 
-### Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| The FTP step fails with a TLS or handshake error | Change `protocol: ftps` to `protocol: ftp` in `deploy.yml` |
-| The deploy succeeded but the old page still shows | Flush the CDN cache in hPanel (**Performance → CDN**), then hard-refresh |
-| `/work` or `/projects` return 404 on the live site | `.htaccess` is missing from `public_html`. Check that `public/.htaccess` exists and run the workflow again |
+</details>
