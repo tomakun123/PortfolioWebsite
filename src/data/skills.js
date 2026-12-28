@@ -17,6 +17,11 @@ export const SKILL_GROUPS = [
         title: "Web and cloud",
         skills: ["React", "Next.js", "Vue", "Flask", "Supabase", "Google Cloud", "Cloudflare"],
     },
+
+    {
+        title: "Tools",
+        skills: ["Git/GitHub", "Linux", "n8n", "Neo4j", "FFmpeg", "Stripe", "JUnit"],
+    },
 ];
 
 export const SPOKEN_LANGUAGES = [
