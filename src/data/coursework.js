@@ -47,7 +47,7 @@ export const COURSEWORK = [
         courses: [
             { name: "Math Foundations for Quantum Computing", highlight: "Quantum Computing", status: "in-progress" },
             { name: "Quantum Programming", highlight: "Quantum Programming", status: "in-progress" },
-            { name: "Quantum Science" },
+            { name: "Quantum Science", highlight: "Quantum Science" },
         ],
     },
 
@@ -58,7 +58,7 @@ export const COURSEWORK = [
         courses: [
             { name: "Probability & Statistics", highlight: "Probability & Statistics" },
             { name: "Linear Algebra & Differential Equations", highlight: "Linear Algebra" },
-            { name: "Discrete Mathematics" },
+            { name: "Discrete Mathematics", highlight: "Discrete Math" },
         ],
     },
 ];
