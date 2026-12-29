@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { QubitMark, NetworkMark } from "./HeaderMarks";
 import { PROFILE, CONTACT } from "../data/profile";
 
-// Sections of the home page
+// Home page sections, plus the Projects page
 const NAV = [
   { to: "/#experience", label: "Experience" },
-  { to: "/#projects", label: "Projects" },
+  { to: "/projects", label: "Projects" },
   { to: "/#skills", label: "Skills" },
 ];
 

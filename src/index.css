@@ -64,6 +64,30 @@ html:has([data-theme="light"]) {
   }
 }
 
+/* Home page project preview: each object of a scene (see art/Iso.jsx) drops
+   into place after the one before it. The scene's own background is hidden
+   because the panel behind it has the same color. */
+.scene-in svg > rect {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-in svg > g {
+    animation: scene-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--order, 0) * 110ms);
+  }
+  .scene-in svg > g:nth-of-type(2) { --order: 1; }
+  .scene-in svg > g:nth-of-type(3) { --order: 2; }
+  .scene-in svg > g:nth-of-type(4) { --order: 3; }
+  .scene-in svg > g:nth-of-type(5) { --order: 4; }
+  .scene-in svg > g:nth-of-type(6) { --order: 5; }
+  .scene-in svg > g:nth-of-type(n + 7) { --order: 6; }
+}
+
+@keyframes scene-in {
+  from { opacity: 0; translate: 0 -36px; }
+}
+
 @keyframes qubit-turn {
   from { transform: rotate(35deg); }
   to { transform: rotate(395deg); }

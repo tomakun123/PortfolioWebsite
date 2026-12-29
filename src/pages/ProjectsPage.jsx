@@ -1,87 +1,100 @@
-import { useMemo, useState } from "react";
-import ProjectCard from "../components/ProjectCard";
-import CourseworkSection from "../components/CourseworkSection";
-import { PROJECTS, CATEGORIES, GITHUB_USERNAME } from "../data/projects";
-import { useGithubRepoMeta } from "../hooks/useGithubRepoMeta";
+import LinkIcon from "../components/LinkIcon";
+import TechLogos from "../components/TechLogos";
+import { PROJECT_ART } from "../components/art/projectArt";
+import { PROJECTS } from "../data/projects";
 import { usePageTitle } from "../hooks/usePageTitle";
+import { renderEmphasis } from "../utils/renderEmphasis";
 
-const TABS = [{ id: "all", label: "All" }, ...CATEGORIES];
+const FEATURED = PROJECTS.filter((p) => p.featured);
+const MORE = PROJECTS.filter((p) => !p.featured);
 
-function countFor(id) {
-  return id === "all"
-    ? PROJECTS.length
-    : PROJECTS.filter((p) => p.categories?.includes(id)).length;
+function ProjectLinks({ p }) {
+  return (p.links ?? []).map((l) => (
+    <a
+      key={l.href}
+      href={l.href}
+      target="_blank"
+      rel="noreferrer"
+      className="group inline-flex items-center gap-2 py-2 font-semibold text-cobalt underline decoration-2 underline-offset-4 hover:text-navy"
+    >
+      <LinkIcon name={l.icon} />
+      {l.label}
+      <span className="sr-only"> for {p.name}</span>
+    </a>
+  ));
+}
+
+function FeaturedProject({ p }) {
+  const { Art } = PROJECT_ART[p.id];
+
+  return (
+    <article id={p.id} tabIndex={-1} className="grid scroll-mt-8 items-start gap-x-14 gap-y-6 outline-none lg:grid-cols-[500px_1fr]">
+      <div className="max-w-xl lg:max-w-none">
+        <Art />
+        {p.artNote && <p className="mt-2.5 text-muted">{p.artNote}</p>}
+      </div>
+
+      <div>
+        <p className="text-muted sm:text-lg">{p.date}</p>
+        <h2 className="mt-1 text-3xl font-[650] leading-tight tracking-tight sm:text-4xl sm:leading-tight">{p.name}</h2>
+        <p className="mt-3 text-lg leading-snug sm:text-xl sm:leading-snug">{p.summary}</p>
+        <div className="my-6">
+          <TechLogos names={p.stack} />
+        </div>
+        <ul className="list-disc space-y-2 pl-5 sm:text-lg sm:leading-normal">
+          {p.points.map((point) => (
+            <li key={point}>{renderEmphasis(point, "font-semibold")}</li>
+          ))}
+        </ul>
+        <p className="mt-4 sm:text-lg">
+          <ProjectLinks p={p} />
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function SmallProject({ p }) {
+  const { Art } = PROJECT_ART[p.id];
+
+  return (
+    <li id={p.id} tabIndex={-1} className="flex scroll-mt-8 flex-col outline-none">
+      <Art />
+      <h3 className="mt-5 text-2xl font-[650] leading-tight tracking-tight">{p.name}</h3>
+      <p className="mt-1 text-muted">{p.date}</p>
+      <p className="mt-2 sm:text-lg sm:leading-normal">{p.summary}</p>
+      <div className="mt-5">
+        <TechLogos names={p.stack} />
+      </div>
+      <p className="mt-3">
+        <ProjectLinks p={p} />
+      </p>
+    </li>
+  );
 }
 
 export default function ProjectsPage() {
-  const [category, setCategory] = useState("all");
-  usePageTitle("Projects & Coursework");
-
-  const { enrichedProjects } = useGithubRepoMeta(GITHUB_USERNAME, PROJECTS);
-
-  // Featured first, then newest
-  const shown = useMemo(
-    () =>
-      enrichedProjects
-        .filter((p) => category === "all" || p.categories?.includes(category))
-        .sort((a, b) => Number(b.featured) - Number(a.featured) || b.year - a.year),
-    [enrichedProjects, category]
-  );
+  usePageTitle("Projects");
 
   return (
-    <>
-      {/* Page header + in-page links */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mint">{"// projects"}</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">Projects & Coursework</h1>
-        </div>
-        <nav className="flex gap-3 text-sm text-zinc-400">
-          <a className="underline decoration-white/20 underline-offset-4 hover:text-white" href="#projects">Projects</a>
-          <span aria-hidden="true">·</span>
-          <a className="underline decoration-white/20 underline-offset-4 hover:text-white" href="#coursework">Coursework</a>
-        </nav>
+    <div className="mx-auto max-w-[1248px] px-6 pb-20 pt-6 md:pt-10">
+      <h1 className="text-[clamp(2.5rem,6vw,4.625rem)] font-[650] leading-none tracking-[-0.035em]">Projects</h1>
+      <p className="mt-5 max-w-[43rem] text-2xl leading-tight tracking-tight sm:text-[1.75rem]">
+        From quantum circuits to a Windows tray app.
+      </p>
+
+      <div className="mt-12 space-y-16 sm:mt-14 sm:space-y-20">
+        {FEATURED.map((p) => (
+          <FeaturedProject key={p.id} p={p} />
+        ))}
       </div>
 
-      {/* Projects */}
-      <section className="mt-8 scroll-mt-24" id="projects" aria-label="Projects">
-        {/* Category tabs */}
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-          {TABS.map((t) => {
-            const active = category === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setCategory(t.id)}
-                className={[
-                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition",
-                  active
-                    ? "border-haze-500 bg-haze-500 text-white shadow-[0_0_16px_-4px_rgb(139_92_246_/_0.6)]"
-                    : "border-white/10 bg-white/[0.04] text-zinc-300 hover:border-haze-400/50 hover:text-white",
-                ].join(" ")}
-              >
-                {t.label}
-                <span className={`font-mono text-xs ${active ? "text-white/80" : "text-zinc-500"}`}>
-                  {countFor(t.id)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {shown.map((p) => (
-            <ProjectCard key={p.id} p={p} />
-          ))}
-        </div>
-      </section>
-
-      {/* Separator */}
-      <hr className="my-14 border-t border-white/10" />
-
-      <CourseworkSection />
-    </>
+      <h2 className="mt-20 text-4xl font-[650] tracking-tight sm:mt-24 sm:text-[2.875rem]">More projects</h2>
+      <ul className="mt-9 grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {MORE.map((p) => (
+          <SmallProject key={p.id} p={p} />
+        ))}
+      </ul>
+    </div>
   );
 }

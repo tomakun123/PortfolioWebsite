@@ -12,7 +12,7 @@ import WorkPage from "./pages/WorkPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
-// Old dark page frame, still used by Work and Projects: header, toast, footer. Pages render in <Outlet />.
+// Old dark page frame, still used by Work: header, toast, footer. Pages render in <Outlet />.
 function Layout() {
   const [toast, setToast] = useState("");
 
@@ -54,10 +54,10 @@ export default function App() {
     <Routes>
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="projects" element={<ProjectsPage />} />
       </Route>
       <Route element={<Layout />}>
         <Route path="work" element={<WorkPage />} />
-        <Route path="projects" element={<ProjectsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

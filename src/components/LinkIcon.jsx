@@ -1,6 +1,6 @@
 import { siGithub } from "simple-icons";
 
-// Small solid icons for the contact links, on a 24 x 24 grid
+// Small icons for links, on a 24 x 24 grid
 const ICONS = {
   resume: (
     <path
@@ -21,6 +21,7 @@ const ICONS = {
     />
   ),
   github: <path d={siGithub.path} />,
+  next: <path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />,
   visit: <path d="M8 5h11v11M18 6 5 19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />,
 };
 
