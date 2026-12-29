@@ -7,7 +7,8 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { renderEmphasis } from "../utils/renderEmphasis";
 
 const FEATURED = PROJECTS.filter((p) => p.featured);
-const MORE = PROJECTS.filter((p) => !p.featured);
+const HACKATHONS = PROJECTS.filter((p) => p.hackathon);
+const MORE = PROJECTS.filter((p) => !p.featured && !p.hackathon);
 
 function ProjectLinks({ p }) {
   return (p.links ?? []).map((l) => (
@@ -75,6 +76,19 @@ function SmallProject({ p }) {
   );
 }
 
+function ProjectGrid({ title, projects }) {
+  return (
+    <>
+      <h2 className="mt-20 text-4xl font-[650] tracking-tight sm:mt-24 sm:text-[2.875rem]">{title}</h2>
+      <ul className="mt-9 grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p) => (
+          <SmallProject key={p.id} p={p} />
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export default function ProjectsPage() {
   usePageTitle("Projects");
 
@@ -91,12 +105,8 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <h2 className="mt-20 text-4xl font-[650] tracking-tight sm:mt-24 sm:text-[2.875rem]">More projects</h2>
-      <ul className="mt-9 grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {MORE.map((p) => (
-          <SmallProject key={p.id} p={p} />
-        ))}
-      </ul>
+      <ProjectGrid title="More projects" projects={MORE} />
+      <ProjectGrid title="Hackathons" projects={HACKATHONS} />
     </div>
   );
 }

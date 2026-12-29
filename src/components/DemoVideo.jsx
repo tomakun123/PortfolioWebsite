@@ -3,7 +3,8 @@ import LinkIcon from "./LinkIcon";
 
 // Button that opens a finished video over the page. The browser's own <dialog>
 // handles Escape and keyboard focus, and the file only loads once it's opened.
-export default function DemoVideo({ label, src, poster, caption }) {
+export default function DemoVideo({ label, src, poster, caption, size = [9, 16] }) {
+  const ratio = size[0] / size[1];
   const dialog = useRef(null);
   const video = useRef(null);
 
@@ -30,7 +31,8 @@ export default function DemoVideo({ label, src, poster, caption }) {
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
         className="m-auto max-w-none bg-transparent text-white backdrop:bg-coal/95"
       >
-        <div className="w-[min(22rem,calc(100vw-3rem),calc((100dvh-10rem)*0.5625))] p-1.5">
+        {/* As wide as the screen allows, while the whole video still fits in height */}
+        <div className="p-1.5" style={{ width: `min(100vw - 3rem, (100dvh - 11.5rem) * ${ratio}, 39rem * ${ratio})` }}>
           <div className="flex justify-end">
             <button
               type="button"
@@ -40,7 +42,7 @@ export default function DemoVideo({ label, src, poster, caption }) {
               Close
             </button>
           </div>
-          <video ref={video} src={src} poster={poster} controls playsInline preload="none" className="aspect-[9/16] w-full bg-coal" />
+          <video ref={video} src={src} poster={poster} controls playsInline preload="none" style={{ aspectRatio: ratio }} className="w-full bg-coal" />
           <p className="mt-3 leading-snug">{caption}</p>
         </div>
       </dialog>
