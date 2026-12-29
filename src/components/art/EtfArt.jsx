@@ -1,36 +1,64 @@
-import ArtFrame from "./ArtFrame";
-import { seededRandom } from "../../utils/seededRandom";
+import Scene, { Box, Panel, Plane, Shadow, Wall } from "./Iso";
 
-const boundary = (x) => 180 + 70 * Math.sin(x / 95);
+// Made-up daily moves for the chart: height of the bar and whether it rose
+const DAYS = [26, 40, 18, 52, 30, 62, 36, 72].map((height, i) => ({ height, x: 20 + i * 22, up: ![2, 4, 6].includes(i) }));
 
-// Made-up points: mostly on the right side of the line, with some misses
-const random = seededRandom(5);
-const POINTS = Array.from({ length: 46 }, () => {
-  const x = 30 + random() * 580;
-  const y = 25 + random() * 310;
-  const missed = random() < 0.17;
-  return { x, y, up: y < boundary(x) !== missed };
-});
-
-const UP_REGION = `M0 0H640${Array.from({ length: 81 }, (_, i) => {
-  const x = 640 - i * 8;
-  return `L${x} ${boundary(x).toFixed(1)}`;
-}).join("")}Z`;
-
+// Price chart, the up-or-down question, and the model against the baseline
 export default function EtfArt() {
   return (
-    <ArtFrame label="Up and down days scattered on either side of a curved decision line" background="#ff9d4d">
-      <path d={UP_REGION} fill="#ffd45c" />
-      {POINTS.map((p) => (
-        <path
-          key={p.x}
-          transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}
-          d={p.up ? "M0 -11L11 9H-11Z" : "M0 11L11 -9H-11Z"}
-          fill={p.up ? "#14171f" : "#fff"}
-          stroke="#14171f"
-          strokeWidth="2"
-        />
-      ))}
-    </ArtFrame>
+    <Scene
+      label="Next-day ETF classifier: a sample price chart, a card asking up or down, and two blocks comparing 57.1% for the model with a 54.8% baseline"
+      background="#ffd45c"
+      floor="#fff4d1"
+    >
+      <Wall color="#4a5a95">
+        <rect x="7" y="7" width="192" height="144" fill="#13224f" />
+        <path d="M16 46h174M16 76h174M16 106h174M16 136h174" stroke="#33457e" strokeWidth="2" />
+        {DAYS.map((d) => (
+          <rect key={d.x} x={d.x} y={136 - d.height} width="13" height={d.height} fill={d.up ? "#5fd394" : "#ff8f6b"} />
+        ))}
+        <path d="M20 84L48 72 70 82 92 58 114 68 136 42 158 56 186 26" fill="none" stroke="#fff" strokeWidth="5" />
+      </Wall>
+
+      <Panel size={[124, 140]} color="#e8edf0">
+        <rect x="5" y="5" width="114" height="130" fill="#fff" />
+        <text x="62" y="29" fontSize="17" fontWeight="600" textAnchor="middle" fill="#14171f">
+          Tomorrow?
+        </text>
+        <rect x="14" y="42" width="44" height="80" fill="#d3f0e0" />
+        <rect x="66" y="42" width="44" height="80" fill="#ffe0d6" />
+        <path d="M36 60l15 20H42v24H30V80H21z" fill="#1c8a57" />
+        <path d="M88 104l15-20H94V60H82v24H73z" fill="#e2582f" />
+      </Panel>
+
+      <g>
+        <Shadow at={[72, 186]} size={[78, 78]} reach={12} />
+        <Box at={[72, 186]} size={[78, 78, 55]} color="#c3cdef" />
+        <Plane on="left" at={[72, 264, 55]}>
+          <text x="39" y="25" fontSize="19" fontWeight="600" textAnchor="middle" fill="#13224f">
+            54.8%
+          </text>
+          <text x="39" y="43" fontSize="14" textAnchor="middle" fill="#13224f">
+            baseline
+          </text>
+        </Plane>
+      </g>
+
+      <g>
+        <Shadow at={[190, 170]} size={[78, 78]} />
+        <Box at={[190, 170]} size={[78, 78, 57]} color="#5fd394" left="#1c8a57" right="#146842" />
+        <Plane on="top" at={[190, 170, 57]}>
+          <path d="M20 40l13 13 26-28" fill="none" stroke="#0f3d27" strokeWidth="9" />
+        </Plane>
+        <Plane on="left" at={[190, 248, 57]}>
+          <text x="39" y="26" fontSize="19" fontWeight="600" textAnchor="middle" fill="#fff">
+            57.1%
+          </text>
+          <text x="39" y="44" fontSize="14" textAnchor="middle" fill="#fff">
+            model
+          </text>
+        </Plane>
+      </g>
+    </Scene>
   );
 }

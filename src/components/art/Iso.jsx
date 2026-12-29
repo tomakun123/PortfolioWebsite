@@ -45,7 +45,35 @@ export function Shadow({ at: [x, y, z = 0], size: [w, d], reach = 16 }) {
   );
 }
 
+// Big screen standing at the back left. Draw on it in a 206 x 158 space.
+export function Wall({ color, children }) {
+  return (
+    <g>
+      <Shadow at={[24, 40]} size={[12, 206]} />
+      <Box at={[24, 40]} size={[12, 206, 158]} color={color} />
+      <Plane on="right" at={[36, 246, 158]}>
+        {children}
+      </Plane>
+    </g>
+  );
+}
+
+// Smaller panel standing at the back right. Draw on it in a `size` space.
+export function Panel({ size: [w, h], color, children }) {
+  return (
+    <g>
+      <Shadow at={[96, 26]} size={[w, 10]} />
+      <Box at={[96, 26]} size={[w, 10, h]} color={color} />
+      <Plane on="left" at={[96, 36, h]}>
+        {children}
+      </Plane>
+    </g>
+  );
+}
+
 // Frame and floor shared by every scene
+// Each <g> inside a scene is one object; the home page preview drops them in
+// one after another (see .scene-in in src/index.css).
 export default function Scene({ label, background, floor, children }) {
   return (
     <svg viewBox="40 14 560 500" role="img" aria-label={label} className="block w-full">
