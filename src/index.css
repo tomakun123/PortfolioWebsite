@@ -46,7 +46,7 @@ html:has([data-theme="light"]) {
    Browsers without scroll timelines show both standing still. */
 .qubit-arrow {
   transform: rotate(35deg);
-  transform-origin: 24px 24px;
+  transform-origin: 53px 24px;
 }
 
 @supports (animation-timeline: scroll()) {
