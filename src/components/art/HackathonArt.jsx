@@ -1,10 +1,10 @@
 import Scene, { Box, Panel, Plane, Shadow, Wall } from "./Iso";
 
-// A classroom board, the countdown and first place on the podium
+// A classroom board, a blocked page and the drone it won, above the podium
 export default function HackathonArt() {
   return (
     <Scene
-      label="Education hackathon win: a classroom board, a countdown clock and a trophy on the first-place step"
+      label="Keylogger for schools: a classroom board, a browser window with a blocked sign and a drone hovering over the first-place step"
       background="#ffc46b"
       floor="#fff1da"
     >
@@ -19,12 +19,11 @@ export default function HackathonArt() {
         <path d="M166 25v38M147 44h38" stroke="#ffd45c" strokeWidth="4" />
       </Wall>
 
-      <Panel size={[116, 124]} color="#23262f">
-        <rect x="5" y="5" width="106" height="114" fill="#fff" />
-        <circle cx="58" cy="62" r="42" fill="#ffe3d9" stroke="#14171f" strokeWidth="6" />
-        <path d="M58 62V20a42 42 0 1 1-36 63z" fill="#ff8f6b" />
-        <path d="M58 32v30L36 76" fill="none" stroke="#14171f" strokeWidth="7" />
-        <circle cx="58" cy="62" r="6" fill="#14171f" />
+      <Panel size={[124, 116]} color="#23262f">
+        <rect x="5" y="5" width="114" height="106" fill="#fff" />
+        <rect x="5" y="5" width="114" height="18" fill="#c3cdef" />
+        <circle cx="62" cy="64" r="28" fill="#fff" stroke="#d63c2f" strokeWidth="9" />
+        <path d="M43 45l38 38" stroke="#d63c2f" strokeWidth="9" />
       </Panel>
 
       <g>
@@ -57,17 +56,27 @@ export default function HackathonArt() {
       </g>
 
       <g>
-        <Box at={[148, 194, 56]} size={[34, 34, 10]} color="#8b6b4a" />
-        <Box at={[159, 205, 66]} size={[12, 12, 16]} color="#ffd45c" />
-        <Box at={[132, 207, 104]} size={[10, 8, 22]} color="#e0ac2f" />
-        <Box at={[142, 188, 82]} size={[46, 46, 44]} color="#ffe08a" left="#ffd45c" right="#e0ac2f" />
-        <Box at={[188, 207, 104]} size={[10, 8, 22]} color="#e0ac2f" />
-        <Plane on="top" at={[142, 188, 126]}>
-          <rect x="6" y="6" width="34" height="34" fill="#b9851a" />
+        <Box at={[113, 207, 100]} size={[104, 9, 7]} color="#3a4056" />
+        <Box at={[161, 159, 100]} size={[9, 104, 7]} color="#3a4056" />
+        <Box at={[143, 189, 90]} size={[44, 44, 28]} color="#ffffff" left="#dfe5f7" right="#b9c4e4" />
+        <Plane on="left" at={[143, 233, 118]}>
+          <circle cx="22" cy="14" r="9" fill="#13224f" />
+          <circle cx="22" cy="14" r="4" fill="#5fd394" />
         </Plane>
-        <Plane on="left" at={[142, 234, 126]}>
-          <path d="M23 8l4.5 9.5 10.5 1.5-7.5 7.300 1.800 10.200-9.300-4.900-9.300 4.900 1.800-10.200L8 19l10.5-1.5z" fill="#fff" />
-        </Plane>
+        {[
+          [165, 161],
+          [115, 211],
+          [215, 211],
+          [165, 261],
+        ].map(([x, y]) => (
+          <g key={`${x} ${y}`}>
+            <Box at={[x - 5, y - 5, 98]} size={[10, 10, 20]} color="#ff8f6b" />
+            <Plane on="top" at={[x, y, 120]}>
+              <circle r="26" fill="#fff" opacity="0.7" />
+              <path d="M-25 0h50" stroke="#13224f" strokeWidth="6" />
+            </Plane>
+          </g>
+        ))}
       </g>
     </Scene>
   );

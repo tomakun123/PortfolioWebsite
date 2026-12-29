@@ -3,11 +3,11 @@ import Scene, { Box, Panel, Plane, Shadow, Wall } from "./Iso";
 // Made-up daily moves for the chart: height of the bar and whether it rose
 const DAYS = [26, 40, 18, 52, 30, 62, 36, 72].map((height, i) => ({ height, x: 20 + i * 22, up: ![2, 4, 6].includes(i) }));
 
-// Price chart, the up-or-down question, and the model against the baseline
+// Price chart, the up-or-down question, and the final test scores
 export default function EtfArt() {
   return (
     <Scene
-      label="Next-day ETF classifier: a sample price chart, a card asking up or down, and two blocks comparing 57.1% for the model with a 54.8% baseline"
+      label="Next-day ETF classifier: a sample price chart, a card asking up or down, and two blocks with the final test scores, 52.9% for the model and 55.3% for always guessing up"
       background="#ffd45c"
       floor="#fff4d1"
     >
@@ -33,29 +33,29 @@ export default function EtfArt() {
 
       <g>
         <Shadow at={[72, 186]} size={[78, 78]} reach={12} />
-        <Box at={[72, 186]} size={[78, 78, 55]} color="#c3cdef" />
-        <Plane on="left" at={[72, 264, 55]}>
-          <text x="39" y="25" fontSize="19" fontWeight="600" textAnchor="middle" fill="#13224f">
-            54.8%
+        <Box at={[72, 186]} size={[78, 78, 53]} color="#5b82e8" left="#1b3a8f" right="#13224f" />
+        <Plane on="left" at={[72, 264, 53]}>
+          <text x="39" y="25" fontSize="19" fontWeight="600" textAnchor="middle" fill="#fff">
+            52.9%
           </text>
-          <text x="39" y="43" fontSize="14" textAnchor="middle" fill="#13224f">
-            baseline
+          <text x="39" y="43" fontSize="14" textAnchor="middle" fill="#fff">
+            model
           </text>
         </Plane>
       </g>
 
       <g>
         <Shadow at={[190, 170]} size={[78, 78]} />
-        <Box at={[190, 170]} size={[78, 78, 57]} color="#5fd394" left="#1c8a57" right="#146842" />
-        <Plane on="top" at={[190, 170, 57]}>
-          <path d="M20 40l13 13 26-28" fill="none" stroke="#0f3d27" strokeWidth="9" />
+        <Box at={[190, 170]} size={[78, 78, 55]} color="#5fd394" left="#1c8a57" right="#146842" />
+        <Plane on="top" at={[190, 170, 55]}>
+          <path d="M39 14l22 27H48v24H30V41H17z" fill="#0f3d27" />
         </Plane>
-        <Plane on="left" at={[190, 248, 57]}>
-          <text x="39" y="26" fontSize="19" fontWeight="600" textAnchor="middle" fill="#fff">
-            57.1%
+        <Plane on="left" at={[190, 248, 55]}>
+          <text x="39" y="25" fontSize="19" fontWeight="600" textAnchor="middle" fill="#fff">
+            55.3%
           </text>
-          <text x="39" y="44" fontSize="14" textAnchor="middle" fill="#fff">
-            model
+          <text x="39" y="43" fontSize="14" textAnchor="middle" fill="#fff">
+            always up
           </text>
         </Plane>
       </g>

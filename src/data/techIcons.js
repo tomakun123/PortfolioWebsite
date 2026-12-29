@@ -42,6 +42,8 @@ import {
     siQwen,
     siFfmpeg,
     siYoutube,
+    siFastapi,
+    siLanggraph,
 } from "simple-icons";
 import * as extra from "./extraLogos";
 
@@ -95,6 +97,8 @@ const TECH_ICONS = {
     "PowerShell": { src: extra.powershell },
     "Qwen 2.5 14B": siQwen,
     "FFmpeg": siFfmpeg,
+    "FastAPI": siFastapi,
+    "LangGraph": siLanggraph,
     "YouTube API": siYoutube,
 };
 
