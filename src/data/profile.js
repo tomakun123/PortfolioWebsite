@@ -11,7 +11,7 @@ export const PROFILE = {
     facts: [
         { label: "Now", value: "Co-founder and founding engineer at Ancad" },
         { label: "Before", value: "Equal Experts, GameOn Scheduler, Giorgio Armani" },
-        { label: "School", value: "Computer Science at NYU Tandon, graduating a semester early" },
+        { label: "School", value: "Computer Science at NYU Tandon, graduating December 2027, a semester early" },
     ],
     photo: "/ProfilePicture.png",
 

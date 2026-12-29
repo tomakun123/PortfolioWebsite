@@ -10,6 +10,7 @@
 //   points    - featured only; wrap key results in **double asterisks** for bold
 //   stack     - tools, shown as logos from src/data/techIcons.js
 //   artNote   - small line under the picture; use it when a picture has made-up data
+//   demo      - featured only; a video in public/demos, opened by a button
 //   links     - [{ label, href, icon }]; icon is a name in src/components/LinkIcon.jsx
 
 const github = (repo, owner = "tomakun123") => ({
@@ -18,7 +19,31 @@ const github = (repo, owner = "tomakun123") => ({
     icon: "github",
 });
 
+const report = (href) => ({ label: "Read the report", href, icon: "report" });
+
 export const PROJECTS = [
+    {
+        id: "video-pipeline",
+        name: "Automated video pipeline",
+        date: "Apr 2025 – Present",
+        featured: true,
+        homeResult: "700+ videos and 100,000+ views, with each video rendered in about 17 seconds.",
+        summary: "Writes, renders and publishes short videos on its own, using self-hosted language models.",
+        points: [
+            "Published **700+ videos** with **100,000+ views** across three platforms.",
+            "Cut render time from about **19 minutes to 17 seconds** per video with FFmpeg and NVIDIA encoding.",
+            "Designed a 64-node publishing workflow with parallel runs and separate rate limits per platform.",
+        ],
+        stack: ["Python", "n8n", "FFmpeg", "Qwen 2.5", "NVIDIA"],
+        demo: {
+            label: "Watch a finished video",
+            src: "/demos/video-pipeline.mp4",
+            poster: "/demos/video-pipeline.jpg",
+            caption: "“Opt Out”, a horror short the pipeline wrote, narrated, rendered and posted by itself.",
+        },
+        links: [github("InstagramContent")],
+    },
+
     {
         id: "quantum-svm",
         name: "Quantum vs. classical SVM",
@@ -45,28 +70,16 @@ export const PROJECTS = [
         summary: "Will an AI and technology ETF close higher or lower tomorrow?",
         points: [
             "Engineered 13 features, such as momentum, volatility and RSI, from **2,082 trading days**.",
-            "Tuned **72 models** on a chronological split, so none of them could see the future.",
+            "Tuned **72 models** on a chronological split to prevent look-ahead bias.",
             "The best reached **57.1% validation accuracy** against a 54.8% baseline.",
             "Caught overfitting in complex models that scored 100% in training but under 55% in validation.",
         ],
         stack: ["Python", "scikit-learn", "pandas"],
         artNote: "The prices are a sample; the two scores are real.",
-        links: [github("Machine_Learning_Project")],
-    },
-
-    {
-        id: "video-pipeline",
-        name: "Automated video pipeline",
-        date: "Apr 2025 – Present",
-        featured: true,
-        homeResult: "700+ videos and 100,000+ views, with each video rendered in about 17 seconds.",
-        summary: "Writes, renders and publishes short videos on its own, using self-hosted language models.",
-        points: [
-            "Published **700+ videos** with **100,000+ views** across three platforms.",
-            "Cut render time from about **19 minutes to 17 seconds** per video with FFmpeg and NVIDIA encoding.",
-            "Designed a 64-node publishing workflow with parallel runs and separate rate limits per platform.",
+        links: [
+            github("Machine_Learning_Project"),
+            report("https://github.com/tomakun123/Machine_Learning_Project/blob/main/Report/writeup.pdf"),
         ],
-        stack: ["Python", "n8n", "FFmpeg", "Qwen 2.5", "NVIDIA"],
     },
 
     {
@@ -88,7 +101,7 @@ export const PROJECTS = [
         id: "air-ticket",
         name: "Air Ticket Reservation",
         date: "2025",
-        summary: "Flight booking prototype: search, compare results and go through a full checkout.",
+        summary: "Team project for booking flights: search, buy tickets and leave reviews, with a separate side for airline staff.",
         stack: ["Next.js", "TypeScript", "Supabase"],
         links: [github("Air-Ticket-Reservation", "evandong1976")],
     },
@@ -97,7 +110,7 @@ export const PROJECTS = [
         id: "caffeinated-windows",
         name: "Caffeinated Windows",
         date: "2026",
-        summary: "Tray app that keeps a PC awake with one click, or on a 30, 60 or 120 minute timer.",
+        summary: "Tray app that keeps a PC awake with one click, or on a 30, 60 or 120 minute timer. Cat mode locks the keyboard.",
         stack: ["Python"],
         links: [github("caffeinated-windows")],
     },
@@ -115,7 +128,7 @@ export const PROJECTS = [
         id: "text-transcriber",
         name: "Text Transcriber",
         date: "2023",
-        summary: "Detects words, extracts the text and cleans it up with an auto-correct pass.",
+        summary: "Turns photos of handwriting into text, cleaned up by auto-correct, and reads it aloud. Built by a team of six students.",
         stack: ["Python", "Flask"],
         links: [github("Text-Transcriber")],
     },
@@ -131,9 +144,9 @@ export const PROJECTS = [
 
     {
         id: "hackathon",
-        name: "Education hackathon winner",
+        name: "School content filter",
         date: "2022",
-        summary: "Python education app that won an education-themed hackathon with a working demo.",
+        summary: "Hackathon winner. Schools list the words they ban, and the app closes the browser when one is typed.",
         stack: ["Python"],
         links: [github("hackathon5.22")],
     },

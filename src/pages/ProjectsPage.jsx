@@ -1,3 +1,4 @@
+import DemoVideo from "../components/DemoVideo";
 import LinkIcon from "../components/LinkIcon";
 import TechLogos from "../components/TechLogos";
 import { PROJECT_ART } from "../components/art/projectArt";
@@ -46,9 +47,10 @@ function FeaturedProject({ p }) {
             <li key={point}>{renderEmphasis(point, "font-semibold")}</li>
           ))}
         </ul>
-        <p className="mt-4 sm:text-lg">
+        <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 sm:text-lg">
+          {p.demo && <DemoVideo {...p.demo} />}
           <ProjectLinks p={p} />
-        </p>
+        </div>
       </div>
     </article>
   );
@@ -79,8 +81,8 @@ export default function ProjectsPage() {
   return (
     <div className="mx-auto max-w-[1248px] px-6 pb-20 pt-6 md:pt-10">
       <h1 className="text-[clamp(2.5rem,6vw,4.625rem)] font-[650] leading-none tracking-[-0.035em]">Projects</h1>
-      <p className="mt-5 max-w-[43rem] text-2xl leading-tight tracking-tight sm:text-[1.75rem]">
-        From quantum circuits to a Windows tray app.
+      <p className="mt-5 max-w-[52rem] text-balance text-2xl leading-tight tracking-tight sm:text-[1.75rem]">
+        Applied machine learning, quantum computing and web apps.
       </p>
 
       <div className="mt-12 space-y-16 sm:mt-14 sm:space-y-20">
