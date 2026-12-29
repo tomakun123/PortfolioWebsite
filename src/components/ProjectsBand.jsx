@@ -20,7 +20,7 @@ export default function ProjectsBand() {
           <ProjectReel />
         </div>
 
-        <ul className="mt-10 grid gap-x-9 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-x-9 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {PROJECTS.filter((p) => p.homeResult).map((p) => (
             <li key={p.id}>
               <h3 className="text-xl font-semibold leading-snug">
