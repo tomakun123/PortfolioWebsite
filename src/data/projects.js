@@ -6,7 +6,7 @@ export const GITHUB_USERNAME = "tomakun123";
 // The three tiles in the Projects band. Facts come from the resume PDF.
 //   id         - also picks the illustration in src/components/ProjectsBand.jsx
 //   repo       - adds a "View code" link; leave it out for private projects
-//   artCaption - line under the illustration; say so when its data is made up
+//   artCaption - what the illustration shows; say so when its data is made up
 export const MAIN_PROJECTS = [
     {
         id: "quantum-svm",
@@ -15,7 +15,7 @@ export const MAIN_PROJECTS = [
             "A quantum kernel against a classical one on breast cancer diagnosis: 89% against 95% accuracy with 100 training samples.",
         stack: ["Python", "Qiskit"],
         repo: "https://github.com/tomakun123/Quantum_Programming_Project",
-        artCaption: "The feature-map circuit on two qubits",
+        artCaption: "The circuit that encodes the data, on two qubits",
     },
 
     {
@@ -25,7 +25,7 @@ export const MAIN_PROJECTS = [
             "72 models tuned on 2,082 trading days. The best reached 57.1% validation accuracy against a 54.8% baseline.",
         stack: ["Python", "scikit-learn", "pandas"],
         repo: "https://github.com/tomakun123/Machine_Learning_Project",
-        artCaption: "Illustration, not real trading data",
+        artCaption: "Up days in black, down days in white (sample)",
     },
 
     {
@@ -34,7 +34,7 @@ export const MAIN_PROJECTS = [
         summary:
             "Makes and posts short videos by itself: 700+ so far, with render time cut from about 19 minutes to 17 seconds.",
         stack: ["Python", "n8n", "FFmpeg", "Qwen 2.5", "NVIDIA"],
-        artCaption: "Illustration, not real frames",
+        artCaption: "700 frames, for the 700+ videos it has made",
     },
 ];
 

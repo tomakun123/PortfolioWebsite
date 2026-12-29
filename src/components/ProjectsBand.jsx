@@ -19,7 +19,7 @@ function Tile({ p }) {
   return (
     <li>
       <Art />
-      <p className="mt-2 text-sm text-muted-light">{p.artCaption}</p>
+      <p className="mt-2.5 text-muted-light">{p.artCaption}</p>
       <h3 className="mt-5 text-2xl font-[650] leading-tight">{p.name}</h3>
       <p className="mt-2 sm:text-lg sm:leading-normal">{p.summary}</p>
       <div className="mt-5">

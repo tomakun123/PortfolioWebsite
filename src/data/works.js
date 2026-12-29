@@ -5,7 +5,7 @@
 //   highlights - 2 to 4 results; wrap key words in **double asterisks** for bold
 //   stack      - tools, shown as logos; 4 to 6 fit on one line. Add a logo in src/data/techIcons.js
 //   current    - fills the dot on the line green
-//   artCaption - line under the illustration (pictures live in src/components/Roadmap.jsx)
+//   artCaption - what the illustration shows, in a few words (pictures live in src/components/Roadmap.jsx)
 //   site       - live website, linked under the bullets, with an optional note beside it
 //   other      - leaves the role off the roadmap
 //
@@ -30,7 +30,7 @@ export const WORKS = [
             "Engineered a **Claude API pipeline** that generates personalized outreach emails from verified contact data.",
         ],
         stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Claude API"],
-        artCaption: "Illustration with a sample name",
+        artCaption: "From a saved contact to a personal email",
         site: {
             label: "Visit ancad.org",
             href: "https://ancad.org",
@@ -57,7 +57,7 @@ export const WORKS = [
             "Extended admin testing across the Java API and Vue UI, worked test-first and resolved **12 review findings** (5 high-severity) before release.",
         ],
         stack: ["Python", "Java", "Vue", "TypeScript", "Google Cloud", "Neo4j"],
-        artCaption: "Illustration with sample messages",
+        artCaption: "From a matched account to a Slack reminder",
     },
 
     {
@@ -75,7 +75,7 @@ export const WORKS = [
             "Automated Excel/CSV cleaning, cutting contact-list preparation from **20–30 minutes to about 5** per file.",
         ],
         stack: ["Python", "Vapi", "Twilio", "Excel/CSV"],
-        artCaption: "Illustration with a sample line",
+        artCaption: "From an AI phone call to a booked demo",
     },
 
     {
@@ -93,7 +93,7 @@ export const WORKS = [
             "Managed accounts, devices and licenses across the Americas.",
         ],
         stack: ["Azure", "Active Directory", "Microsoft 365", "PowerShell", "Cisco"],
-        artCaption: "Illustration with sample accounts",
+        artCaption: "From a delivery box to a working store",
     },
 
     {

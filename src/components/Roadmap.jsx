@@ -83,7 +83,7 @@ function Job({ w }) {
       {Art && (
         <figure className="max-w-md lg:max-w-none">
           <Art />
-          <figcaption className="mt-2 text-sm text-muted">{w.artCaption}</figcaption>
+          <figcaption className="mt-2.5 font-medium">{w.artCaption}</figcaption>
         </figure>
       )}
     </li>
